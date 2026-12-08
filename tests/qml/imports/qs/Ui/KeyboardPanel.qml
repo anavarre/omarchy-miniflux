@@ -1,4 +1,4 @@
-// Generated stub of shell/Ui/KeyboardPanel.qml, basecamp/omarchy@e1614f2bdb94f7df11eda072644b31e1e118f1ba.
+// Generated stub of shell/Ui/KeyboardPanel.qml, basecamp/omarchy@4.0.0.alpha.
 // Member declarations only, for qmllint; nothing here runs.
 import QtQuick
 Item {
@@ -9,6 +9,8 @@ Item {
   property int padding: 0
   property int contentWidth: 0
   property int contentHeight: 0
+  property real drawnHeight: 0
+  property bool heightLive: false
   property var borderSpec: null
   property bool centerOnBar: false
   property bool open: false
@@ -16,8 +18,14 @@ Item {
   property bool popoutSwitching: false
   property bool popoutSwitchClosing: false
   property bool focusPrimed: false
+  property bool yielding: false
   property Item focusTarget: null
   property var contentItem: null
+  property var content: null
+  property bool contentRequested: false
+  readonly property Item loadedContent: null
+  readonly property real loadedContentHeight: 0
+  function ensureContent() {}
   readonly property var coordinatorKey: null
   readonly property var anchorWindow: null
   readonly property string barPos: ""
@@ -35,7 +43,16 @@ Item {
   function fittedContentWidth(width, cap) {}
   function fittedContentHeight(implicitHeight, cap) {}
   function cappedContentHeight(height) {}
+  readonly property real barThickness: 0
   readonly property real barW: 0
   readonly property real barH: 0
   readonly property point cardOrigin: null
+  readonly property point growOrigin: null
+  readonly property rect cardTarget: null
+  function publishCard() {}
+  readonly property bool takingOver: false
+  property rect morphFrom: null
+  property real morph: 0
+  function morphFromLastCard() {}
+  function morphed(from, to) {}
 }

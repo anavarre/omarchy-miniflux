@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -65,7 +66,7 @@ Panel {
     { value: "xlarge", label: "Extra large", scale: 1.45 }
   ]
   readonly property real textScale: {
-    for (var i = 0; i < root.textSizes.length; i++)
+    for (let i = 0; i < root.textSizes.length; i++)
       if (root.textSizes[i].value === root.textSize) return root.textSizes[i].scale
     return 1.0
   }
@@ -222,12 +223,12 @@ Panel {
   // palette when there is none), accent from the palette, dim derived from the
   // foreground so it contrasts on every theme, and the
   // row highlight from Style's hover fill so a theme's state styling applies.
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
-  // Derived from the foreground rather than Color.muted, which some themes
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
+  // Derived from the foreground rather than Commons.Color.muted, which some themes
   // (hackerman) set barely lighter than the background.
   readonly property color dim: Qt.alpha(root.foreground, 0.66)
-  readonly property color accent: Color.accent
-  readonly property color urgent: bar ? bar.urgent : Color.urgent
+  readonly property color accent: Commons.Color.accent
+  readonly property color urgent: bar ? bar.urgent : Commons.Color.urgent
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
   // The card grows with the text, so a larger size means fewer wrapped titles
@@ -241,8 +242,8 @@ Panel {
   readonly property real listChrome: {
     var total = 0, count = 0
     var kids = listViewColumn.children
-    for (var i = 0; i < kids.length; i++) {
-      var k = kids[i]
+    for (let i = 0; i < kids.length; i++) {
+      let k = kids[i]
       if (k === listView || !k.visible) continue
       total += k.height
       count++
@@ -357,7 +358,7 @@ Panel {
   function setTextSize(value) {
     var next = String(value || "")
     var known = false
-    for (var i = 0; i < root.textSizes.length; i++)
+    for (let i = 0; i < root.textSizes.length; i++)
       if (root.textSizes[i].value === next) known = true
     if (!known || next === root.textSize) return
     root.textSize = next
@@ -366,7 +367,7 @@ Panel {
   }
 
   readonly property int textSizeIndex: {
-    for (var i = 0; i < root.textSizes.length; i++)
+    for (let i = 0; i < root.textSizes.length; i++)
       if (root.textSizes[i].value === root.textSize) return i
     return 1
   }
@@ -548,7 +549,7 @@ Panel {
     // The cheat sheet floats over the content, so the panel still has to be
     // tall enough to hold it -- otherwise a short list leaves it overflowing
     // past the background.
-    contentHeight: panel.fittedContentHeight(Math.max(content.implicitHeight,
+    contentHeight: panel.fittedContentHeight(Math.max(panelContent.implicitHeight,
       root.shortcutsOpen ? shortcutsSheet.implicitHeight : 0))
 
     PanelKeyCatcher {
@@ -602,7 +603,7 @@ Panel {
       }
 
       Column {
-        id: content
+        id: panelContent
         width: parent.width
         spacing: Style.space(10)
 
@@ -1638,7 +1639,7 @@ Panel {
         anchors.fill: parent
         visible: root.shortcutsOpen
         implicitHeight: shortcutsColumn.implicitHeight
-        color: Color.popups.background
+        color: Commons.Color.popups.background
         radius: Style.space(4)
 
         // Swallows clicks and pointer moves so the list underneath can't be

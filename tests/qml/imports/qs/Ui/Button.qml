@@ -1,4 +1,4 @@
-// Generated stub of shell/Ui/Button.qml, basecamp/omarchy@e1614f2bdb94f7df11eda072644b31e1e118f1ba.
+// Generated stub of shell/Ui/Button.qml, basecamp/omarchy@4.0.0.alpha.
 // Member declarations only, for qmllint; nothing here runs.
 import QtQuick
 BorderSurface {
@@ -40,5 +40,8 @@ BorderSurface {
   readonly property real _reservedBorderBottom: 0
   readonly property real _reservedBorderLeft: 0
   readonly property real _reservedContentLeftInset: 0
+  readonly property real _iconRoom: 0
+  readonly property real _contentNaturalWidth: 0
+  readonly property real _labelRoom: 0
   readonly property var _borderSpec: null
 }

@@ -1,4 +1,4 @@
-// Generated stub of shell/Ui/WidgetButton.qml, basecamp/omarchy@e1614f2bdb94f7df11eda072644b31e1e118f1ba.
+// Generated stub of shell/Ui/WidgetButton.qml, basecamp/omarchy@4.0.0.alpha.
 // Member declarations only, for qmllint; nothing here runs.
 import QtQuick
 Item {
@@ -22,10 +22,13 @@ Item {
   property bool useActiveColor: false
   property bool maintainIndicatorReveal: false
   property bool labelVisible: false
+  property bool centerFigures: false
   property bool hasVisualContent: false
   property var revealHost: null
   property string tooltipText: ""
   property var registeredBar: null
+  property int heldButtons: 0
+  property int pressFeedbackButtons: 0
   signal pressed(int button)
   signal wheelMoved(int delta)
   function triggerPress(button) {}
@@ -37,4 +40,11 @@ Item {
   readonly property real scaledVerticalPadding: 0
   readonly property bool tooltipHovered: false
   readonly property real labelWidth: 0
+  readonly property bool iconLabel: false
+  readonly property real iconPaintedWidth: 0
+  readonly property real iconPaintedHeight: 0
+  readonly property real iconCenterErrorX: 0
+  readonly property real iconCenterErrorY: 0
+  function isIconGlyph(value) {}
+  property real pressScale: 0
 }

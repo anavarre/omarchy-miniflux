@@ -1,4 +1,4 @@
-// Generated stub of shell/Commons/Color.qml, basecamp/omarchy@e1614f2bdb94f7df11eda072644b31e1e118f1ba.
+// Generated stub of shell/Commons/Color.qml, basecamp/omarchy@4.0.0.alpha.
 // Member declarations only, for qmllint; nothing here runs.
 pragma Singleton
 import QtQuick
@@ -6,10 +6,15 @@ QtObject {
   readonly property string home: ""
   readonly property string stateHome: ""
   readonly property string currentThemePath: ""
+  readonly property var _paletteDefaults: null
   property color foreground: "transparent"
   property color background: "transparent"
   property color accent: "transparent"
+  property color splashForeground: "transparent"
+  property color splashBackground: "transparent"
+  property color splashAccent: "transparent"
   property color urgent: "transparent"
+  property color warning: "transparent"
   property color muted: "transparent"
   property var shellValues: null
   function pick(key, fallback) {}
@@ -67,10 +72,18 @@ QtObject {
     property color selection: "transparent"
   }
   readonly property var imagePicker: QtObject {
-    property color scrim: "transparent"
     property color text: "transparent"
     property color selectedBorder: "transparent"
     property color unselectedBorder: "transparent"
   }
   function loadColors(raw) {}
+  property var themeShellValues: null
+  property var userShellValues: null
+  function parseShell(raw) {}
+  function mergeShell() {}
+  function loadShell(raw) {}
+  function loadUserShell(raw) {}
+  property var colorsFile: null
+  property var shellFile: null
+  property var userShellFile: null
 }

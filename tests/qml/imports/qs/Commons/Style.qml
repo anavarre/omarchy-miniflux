@@ -1,4 +1,4 @@
-// Generated stub of shell/Commons/Style.qml, basecamp/omarchy@e1614f2bdb94f7df11eda072644b31e1e118f1ba.
+// Generated stub of shell/Commons/Style.qml, basecamp/omarchy@4.0.0.alpha.
 // Member declarations only, for qmllint; nothing here runs.
 pragma Singleton
 import QtQuick
@@ -10,6 +10,7 @@ QtObject {
   function styleNum(key, fallback) {}
   function styleAlpha(key, fallback) {}
   function styleString(key, fallback) {}
+  readonly property real touchpadScrollFactor: 0
   readonly property string normalColorToken: ""
   readonly property string hoverColorToken: ""
   readonly property string selectedColorToken: ""
@@ -98,6 +99,8 @@ QtObject {
     readonly property int panelPadding: 0
     readonly property int popupPadding: 0
   }
+  readonly property int heroIconSlot: 0
+  function heroTitleInset(iconWidth) {}
   property string fontFamily: ""
   property string resolvedFontFamily: ""
   property int fontBaseSize: 0
@@ -130,18 +133,28 @@ QtObject {
   readonly property var bar: QtObject {
     readonly property int sizeHorizontal: 0
     readonly property int sizeVertical: 0
+    readonly property int notchHeight: 0
     readonly property int iconSlot: 0
     readonly property int iconCanvas: 0
     readonly property int iconFont: 0
+    readonly property int iconSize: 0
     readonly property int statusSlot: 0
   }
+  property bool reduceMotion: false
+  function duration(ms) {}
+  readonly property var easeOut: null
+  property bool refreshPending: false
+  property bool fontResolvePending: false
   function refresh() {}
   function scheduleRefresh() {}
+  function applyRoundingOption(json) {}
+  function applyGapsOutOption(json) {}
   function applyRoundingJson(raw) {}
   function applyGapsOutJson(raw) {}
+  function applyBatchOptionsJson(raw) {}
   function applyShellValues(values) {}
   property var hyprctlProc: null
-  property var gapsOutProc: null
+  property var hyprlandEvents: null
   function resolveFontFamily() {}
   property var fcMatchProc: null
   property var fontconfigFile: null

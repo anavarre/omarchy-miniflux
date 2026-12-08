@@ -46,6 +46,9 @@ BarWidget {
     root.service.groupByFeed = root.setting("groupByFeed", false) === true
   }
 
+  // Writes through Loader.item too, so the same check is off for the same
+  // reason; Panel.qml declares every property set here.
+  // qmllint disable missing-property
   function injectPanel() {
     root.injectService()
     if (!panelLoader.item) return
@@ -58,6 +61,7 @@ BarWidget {
     panelLoader.item.saveButton = root.setting("saveButton", true) === true
     panelLoader.item.markReadButton = root.setting("markReadButton", true) === true
   }
+  // qmllint enable missing-property
 
   // The panel's Settings section writes back through here: the widget owns the
   // shell.json entry, so the whole entry is rewritten with the one key changed.
@@ -65,7 +69,7 @@ BarWidget {
     if (!root.bar || !root.bar.shell
         || typeof root.bar.shell.updateEntryInline !== "function") return
     var entry = { id: root.moduleName }
-    for (var key in root.settings) if (key !== "id") entry[key] = root.settings[key]
+    for (let key in root.settings) if (key !== "id") entry[key] = root.settings[key]
     entry[name] = value
     root.bar.shell.updateEntryInline(root.moduleName, entry)
   }
@@ -80,8 +84,11 @@ BarWidget {
   function saveSortOrder(order) { root.saveSetting("sortOrder", Model.knownSortOrder(order)) }
   function saveGroupByFeed(on) { root.saveSetting("groupByFeed", on === true) }
 
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  // On a left or right bar the widget spans the bar's thickness and stacks
+  // along it; on a top or bottom bar it is the bar's height and as wide as the
+  // glyph needs. vertical and barSize come from the BarWidget base.
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? button.implicitHeight : root.barSize
   onBarChanged: injectPanel()
   onSettingsChanged: injectPanel()
   onServiceChanged: injectPanel()
@@ -120,7 +127,14 @@ BarWidget {
     }
 
     // A dot on the glyph's upper right: enough to notice in passing, small
-    // enough not to shift anything else on the bar.
+    // enough not to shift anything else on the bar. It is placed against the
+    // painted glyph rather than the slot, so it sits on the same corner of the
+    // icon whether the bar is horizontal or vertical. The RSS glyph is an icon
+    // label, which reports no labelWidth, so its painted size is used instead.
+    readonly property real glyphWidth: button.iconLabel ? button.iconPaintedWidth : button.labelWidth
+    readonly property real glyphHeight: button.iconLabel && button.iconPaintedHeight > 0
+      ? button.iconPaintedHeight : button.fontSize
+
     Rectangle {
       id: newDot
       visible: root.newEntryIndicator && root.hasNewEntries
@@ -131,8 +145,12 @@ BarWidget {
       z: 1
       anchors.horizontalCenter: button.horizontalCenter
       anchors.verticalCenter: button.verticalCenter
-      anchors.horizontalCenterOffset: Math.round(button.labelWidth / 2)
-      anchors.verticalCenterOffset: -Math.round(button.fontSize * 0.42)
+      // Kept inside the slot, so on a narrow vertical bar the dot never pokes
+      // past the bar's edge.
+      anchors.horizontalCenterOffset: Math.min(Math.round(button.glyphWidth / 2),
+        Math.floor((button.width - width) / 2))
+      anchors.verticalCenterOffset: -Math.min(Math.round(button.glyphHeight * 0.42),
+        Math.floor((button.height - height) / 2))
     }
   }
 }

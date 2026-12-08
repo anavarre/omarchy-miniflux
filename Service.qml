@@ -152,7 +152,7 @@ Item {
 
   readonly property int listedUnread: {
     var n = 0
-    for (var i = 0; i < root.entries.length; i++) if (root.entries[i].unread) n++
+    for (let i = 0; i < root.entries.length; i++) if (root.entries[i].unread) n++
     return n
   }
 
@@ -185,8 +185,8 @@ Item {
     var fresh = false
     var top = 0
     var first = root.seenIds === null
-    for (var i = 0; i < list.length; i++) {
-      var id = list[i].id
+    for (let i = 0; i < list.length; i++) {
+      let id = list[i].id
       seen[id] = true
       if (id > top) top = id
       if (!first && !root.seenIds[id]) fresh = true
@@ -216,10 +216,10 @@ Item {
   function clearNewEntries() {
     root.hasNewEntries = false
     var seen = {}
-    for (var i = 0; i < root.entries.length; i++) seen[root.entries[i].id] = true
+    for (let i = 0; i < root.entries.length; i++) seen[root.entries[i].id] = true
     root.seenIds = seen
     var top = 0
-    for (var id in seen) if (Number(id) > top) top = Number(id)
+    for (let id in seen) if (Number(id) > top) top = Number(id)
     root.rememberSeen(top)
   }
 
@@ -344,7 +344,7 @@ Item {
 
   function withoutPending(list) {
     var kept = []
-    for (var i = 0; i < list.length; i++)
+    for (let i = 0; i < list.length; i++)
       if (!root.pending[list[i].id]) kept.push(list[i])
     return kept
   }
@@ -354,7 +354,7 @@ Item {
     if (!root.authenticated) return
     var pending = Object.assign({}, root.pending)
     var fresh = []
-    for (var i = 0; i < ids.length; i++) {
+    for (let i = 0; i < ids.length; i++) {
       if (pending[ids[i]]) continue
       pending[ids[i]] = true
       fresh.push(ids[i])
@@ -384,7 +384,7 @@ Item {
   // are left alone.
   function markAllRead() {
     var ids = []
-    for (var i = 0; i < root.entries.length; i++)
+    for (let i = 0; i < root.entries.length; i++)
       if (root.entries[i].unread) ids.push(root.entries[i].id)
     root.markRead(ids)
   }
@@ -406,7 +406,7 @@ Item {
   // without bound. An entry that comes back later shows as unsaved.
   function pruneSaved(list) {
     var kept = {}
-    for (var i = 0; i < list.length; i++)
+    for (let i = 0; i < list.length; i++)
       if (root.savedIds[list[i].id]) kept[list[i].id] = true
     root.savedIds = kept
   }
@@ -415,11 +415,11 @@ Item {
   function fetchIcons() {
     if (!root.feedIcons || !root.authenticated) return
     var queued = {}
-    for (var q = 0; q < root.iconQueue.length; q++) queued[root.iconQueue[q]] = true
+    for (let q = 0; q < root.iconQueue.length; q++) queued[root.iconQueue[q]] = true
     if (iconProcess.running) queued[iconProcess.iconId] = true
     var add = []
-    for (var i = 0; i < root.entries.length; i++) {
-      var id = root.entries[i].iconId
+    for (let i = 0; i < root.entries.length; i++) {
+      let id = root.entries[i].iconId
       if (!id || queued[id] || root.icons[id] !== undefined) continue
       queued[id] = true
       add.push(id)
@@ -442,8 +442,8 @@ Item {
   // bound.
   function pruneIcons(list) {
     var kept = {}
-    for (var i = 0; i < list.length; i++) {
-      var id = list[i].iconId
+    for (let i = 0; i < list.length; i++) {
+      let id = list[i].iconId
       if (id && root.icons[id] !== undefined) kept[id] = root.icons[id]
     }
     root.icons = kept
@@ -579,7 +579,7 @@ Item {
       if (saveEntryProcess.session !== root.session) return
       var response = Model.splitResponse(saveEntryStdout.text)
       if (exitCode === 0 && (response.status === 202 || response.status === 200 || response.status === 204)) {
-        var saved = Object.assign({}, root.savedIds)
+        let saved = Object.assign({}, root.savedIds)
         saved[saveEntryProcess.entryId] = true
         root.savedIds = saved
         return
@@ -681,7 +681,7 @@ Item {
     onExited: function(exitCode) {
       if (exitCode !== 0 || configProcess.session !== root.session) return
       try {
-        var config = Model.parseConfig(configStdout.text)
+        let config = Model.parseConfig(configStdout.text)
         root.storedServer = config.server
         root.storedUsername = config.username
         root.hasSecret = config.hasSecret
@@ -850,7 +850,7 @@ Item {
         return
       }
       try {
-        var list = Model.parseEntries(response.body)
+        let list = Model.parseEntries(response.body)
         root.noteEntries(list)
         root.pruneSaved(list)
         root.pruneIcons(list)
@@ -878,7 +878,7 @@ Item {
       var ok = exitCode === 0 && (response.status === 204 || response.status === 200)
       if (markProcess.session !== root.session) return
       var pending = Object.assign({}, root.pending)
-      for (var i = 0; i < markProcess.ids.length; i++) delete pending[markProcess.ids[i]]
+      for (let i = 0; i < markProcess.ids.length; i++) delete pending[markProcess.ids[i]]
       root.pending = pending
       markProcess.ids = []
       Qt.callLater(root.flushMarks)
